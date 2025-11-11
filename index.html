@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peptide Dosage Calculator - Professional Research Tool</title>
+    <meta name="description" content="Professional peptide dosage calculator for precise reconstitution and dosage calculations. Medical-grade tool for peptide research.">
+    <meta name="keywords" content="peptide calculator, dosage calculator, peptide reconstitution, medical calculator">
+    <meta name="author" content="Executive Members Transformation">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: #000000;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #000000;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1), 0 0 60px rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header {
+            background: #000000;
+            padding: 40px;
+            text-align: center;
+            color: #ffffff;
+            position: relative;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            height: 80px;
+            width: auto;
+            filter: invert(1) brightness(2);
+            animation: logoGlow 3s ease-in-out infinite alternate;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes logoGlow {
+            from {
+                filter: invert(1) brightness(2) drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+            }
+            to {
+                filter: invert(1) brightness(2) drop-shadow(0 0 20px rgba(255, 255, 255, 1)) drop-shadow(0 0 30px rgba(255, 255, 255, 0.6));
+            }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.4);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.4), 0 0 60px rgba(255, 255, 255, 0.2);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(255, 255, 255, 1), 0 0 60px rgba(255, 255, 255, 0.6), 0 0 90px rgba(255, 255, 255, 0.4);
+            }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .calculator-section {
+            padding: 40px;
+            background: #000000;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 1.05em;
+            letter-spacing: 0.025em;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .input-container select,
+        .input-container input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #000000;
+            color: #ffffff;
+            font-family: inherit;
+            font-weight: 500;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .input-container select:focus,
+        .input-container input:focus {
+            outline: none;
+            border-color: #ffffff;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.4), 0 0 50px rgba(255, 255, 255, 0.2);
+            background: #000000;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        .input-container select:hover,
+        .input-container input:hover {
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .input-container option {
+            background: #000000;
+            color: #ffffff;
+            padding: 8px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .custom-input {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .custom-input.show {
+            display: block;
+        }
+
+        .results-section {
+            background: #000000;
+            margin: 30px 0;
+            padding: 30px;
+            border-radius: 8px;
+            color: #ffffff;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2), 0 0 60px rgba(255, 255, 255, 0.1);
+        }
+
+        .results-section h3 {
+            font-size: 1.6em;
+            margin-bottom: 25px;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 0.025em;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(255, 255, 255, 1), 0 0 40px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        .result-item {
+            background: #000000;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .result-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin: 10px 0;
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.4);
+        }
+
+        .result-label {
+            font-size: 1em;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9em;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        .syringe-visual {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .syringe-visual h4 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 0.025em;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+        }
+
+        .syringe-container {
+            display: inline-block;
+            position: relative;
+            margin: 20px;
+        }
+
+        .syringe {
+            width: 300px;
+            height: 60px;
+            background: #000000;
+            border: 3px solid #ffffff;
+            border-radius: 30px;
+            position: relative;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.4), 0 0 50px rgba(255, 255, 255, 0.2);
+        }
+
+        .syringe-fill {
+            height: 100%;
+            background: #ffffff;
+            border-radius: 27px;
+            transition: width 0.5s ease;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.4);
+            animation: fillGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes fillGlow {
+            from {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.4);
+            }
+            to {
+                box-shadow: 0 0 30px rgba(255, 255, 255, 1), 0 0 60px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        .syringe-markings {
+            position: absolute;
+            top: -30px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #ffffff;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        }
+
+        .syringe-needle {
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 25px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 1px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+        }
+
+        .syringe-needle::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 1px;
+            background: #ffffff;
+            border-radius: 1px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .units-display {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            background: #000000;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: 2px solid #ffffff;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .warning {
+            background: #000000;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: none;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+            font-weight: 500;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+        }
+
+        .warning.show {
+            display: block;
+        }
+
+        .info-section {
+            background: #000000;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .info-section h4 {
+            color: #ffffff;
+            margin-bottom: 18px;
+            font-size: 1.2em;
+            font-weight: 700;
+            letter-spacing: 0.025em;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+        }
+
+        .info-section p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .info-section strong {
+            color: #ffffff;
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        .footer {
+            background: #000000;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            text-align: center;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .footer p {
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .disclaimer {
+            background: #000000;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            padding: 24px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-size: 0.95em;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+            font-weight: 500;
+            line-height: 1.6;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+        }
+
+        .disclaimer strong {
+            color: #ffffff;
+            font-weight: 700;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .input-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .calculator-section {
+                padding: 20px;
+            }
+
+            .syringe {
+                width: 250px;
+            }
+        }
+
+        .calculate-btn {
+            background: #000000;
+            color: #ffffff;
+            padding: 16px 32px;
+            border: 2px solid #ffffff;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin: 25px 0;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.5), 0 0 80px rgba(255, 255, 255, 0.3);
+            text-shadow: 0 0 25px rgba(255, 255, 255, 1);
+            border-color: #ffffff;
+        }
+
+        .calculate-btn:hover::before {
+            left: 100%;
+        }
+
+        .calculate-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .calculate-btn:focus {
+            outline: none;
+            box-shadow: 0 0 35px rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" 
+                     alt="Executive Members Logo" 
+                     class="logo" 
+                     id="logo">
+            </div>
+            <h1>⚕️ Peptide Dosage Calculator</h1>
+            <p>Professional pharmaceutical tool for precise peptide reconstitution and dosage calculations</p>
+        </div>
+
+        <div class="calculator-section">
+            <form id="peptideCalculator">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="syringeVolume">Syringe Volume</label>
+                        <div class="input-container">
+                            <select id="syringeVolume" required>
+                                <option value="">Select volume</option>
+                                <option value="0.3">0.3 mL (30 units)</option>
+                                <option value="0.5">0.5 mL (50 units)</option>
+                                <option value="1.0">1.0 mL (100 units)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="peptideAmount">Peptide Vial Quantity</label>
+                        <div class="input-container">
+                            <select id="peptideAmount" required>
+                                <option value="">Select amount</option>
+                                <option value="1">1 mg</option>
+                                <option value="5">5 mg</option>
+                                <option value="10">10 mg</option>
+                                <option value="15">15 mg</option>
+                                <option value="20">20 mg</option>
+                                <option value="custom">Custom amount</option>
+                            </select>
+                        </div>
+                        <div class="custom-input" id="customPeptideAmount">
+                            <input type="number" id="customPeptideInput" step="0.1" min="0.1" placeholder="Enter custom amount in mg">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="waterAmount">Bacteriostatic Water Amount</label>
+                        <div class="input-container">
+                            <select id="waterAmount" required>
+                                <option value="">Select volume</option>
+                                <option value="1">1 mL</option>
+                                <option value="2">2 mL</option>
+                                <option value="3">3 mL</option>
+                                <option value="5">5 mL</option>
+                                <option value="custom">Custom volume</option>
+                            </select>
+                        </div>
+                        <div class="custom-input" id="customWaterAmount">
+                            <input type="number" id="customWaterInput" step="0.1" min="0.1" placeholder="Enter custom volume in mL">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="desiredDose">Desired Dose per Injection</label>
+                        <div class="input-container">
+                            <select id="desiredDose" required>
+                                <option value="">Select dose</option>
+                                <option value="50">50 mcg</option>
+                                <option value="100">100 mcg</option>
+                                <option value="250">250 mcg</option>
+                                <option value="500">500 mcg</option>
+                                <option value="1000">1000 mcg (1 mg)</option>
+                                <option value="custom">Custom dose</option>
+                            </select>
+                        </div>
+                        <div class="custom-input" id="customDoseAmount">
+                            <input type="number" id="customDoseInput" step="1" min="1" placeholder="Enter custom dose in mcg">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="calculate-btn" onclick="calculateDosage()">
+                    ⚕️ Calculate Dosage
+                </button>
+            </form>
+
+            <div class="warning" id="warningMessage">
+                <strong>⚠️ Warning:</strong> <span id="warningText"></span>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h3>📋 Clinical Results</h3>
+                
+                <div class="result-item">
+                    <div class="result-label">Solution Concentration</div>
+                    <div class="result-value" id="concentration">-</div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-label">Volume to Draw</div>
+                    <div class="result-value" id="volumeToDraw">-</div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-label">Syringe Units to Draw</div>
+                    <div class="result-value" id="syringeUnits">-</div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-label">Total Doses in Vial</div>
+                    <div class="result-value" id="totalDoses">-</div>
+                </div>
+
+                <div class="syringe-visual">
+                    <h4>💉 Dosage Administration Guide</h4>
+                    <div class="syringe-container">
+                        <div class="syringe-markings">
+                            <span>0</span>
+                            <span>25</span>
+                            <span>50</span>
+                            <span>75</span>
+                            <span>100</span>
+                        </div>
+                        <div class="syringe">
+                            <div class="syringe-fill" id="syringeFill"></div>
+                            <div class="syringe-needle"></div>
+                        </div>
+                    </div>
+                    <div class="units-display" id="unitsDisplay">Pull to: 0 units</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h4>📖 Clinical Usage Instructions</h4>
+            <p>
+                <strong>1. Select your syringe volume:</strong> Choose from standard insulin syringe sizes (0.3mL, 0.5mL, or 1.0mL).<br><br>
+                <strong>2. Enter peptide amount:</strong> Input the total amount of peptide in your vial (usually printed on the label).<br><br>
+                <strong>3. Specify water volume:</strong> Enter how much bacteriostatic water you'll add to reconstitute the peptide.<br><br>
+                <strong>4. Set desired dose:</strong> Choose how much peptide you want per injection (in micrograms).<br><br>
+                <strong>5. Calculate:</strong> Click calculate to see exactly how many units to draw on your syringe.
+            </p>
+        </div>
+
+        <div class="disclaimer">
+            <strong>⚠️ IMPORTANT DISCLAIMER:</strong> This calculator is designed strictly for research and educational purposes only. 
+            This tool should never be used for medical or clinical decisions. Peptides are research chemicals and should only be 
+            handled by qualified researchers in appropriate laboratory settings. Always consult with qualified healthcare 
+            professionals and follow all local regulations and institutional guidelines. The accuracy of calculations depends 
+            on correct input values - always verify your measurements independently.
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Peptide Research Calculator | For Research Purposes Only</p>
+            <p>Always verify calculations independently and follow proper laboratory protocols</p>
+        </div>
+    </div>
+
+    <script>
+        // Show custom input fields when "custom" is selected
+        document.getElementById('peptideAmount').addEventListener('change', function() {
+            const customInput = document.getElementById('customPeptideAmount');
+            if (this.value === 'custom') {
+                customInput.classList.add('show');
+            } else {
+                customInput.classList.remove('show');
+            }
+        });
+
+        document.getElementById('waterAmount').addEventListener('change', function() {
+            const customInput = document.getElementById('customWaterAmount');
+            if (this.value === 'custom') {
+                customInput.classList.add('show');
+            } else {
+                customInput.classList.remove('show');
+            }
+        });
+
+        document.getElementById('desiredDose').addEventListener('change', function() {
+            const customInput = document.getElementById('customDoseAmount');
+            if (this.value === 'custom') {
+                customInput.classList.add('show');
+            } else {
+                customInput.classList.remove('show');
+            }
+        });
+
+        function calculateDosage() {
+            // Get values from form
+            const syringeVolume = parseFloat(document.getElementById('syringeVolume').value);
+            
+            let peptideAmount = document.getElementById('peptideAmount').value;
+            if (peptideAmount === 'custom') {
+                peptideAmount = parseFloat(document.getElementById('customPeptideInput').value);
+            } else {
+                peptideAmount = parseFloat(peptideAmount);
+            }
+
+            let waterAmount = document.getElementById('waterAmount').value;
+            if (waterAmount === 'custom') {
+                waterAmount = parseFloat(document.getElementById('customWaterInput').value);
+            } else {
+                waterAmount = parseFloat(waterAmount);
+            }
+
+            let desiredDose = document.getElementById('desiredDose').value;
+            if (desiredDose === 'custom') {
+                desiredDose = parseFloat(document.getElementById('customDoseInput').value);
+            } else {
+                desiredDose = parseFloat(desiredDose);
+            }
+
+            // Validate inputs
+            if (!syringeVolume || !peptideAmount || !waterAmount || !desiredDose) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Hide previous warnings
+            document.getElementById('warningMessage').classList.remove('show');
+
+            // Convert peptide amount from mg to mcg
+            const peptideAmountMcg = peptideAmount * 1000;
+
+            // Calculate concentration (mcg/mL)
+            const concentration = peptideAmountMcg / waterAmount;
+
+            // Calculate volume to draw (mL)
+            const volumeToDraw = desiredDose / concentration;
+
+            // Calculate syringe units (1 mL = 100 units for insulin syringes)
+            const syringeUnits = volumeToDraw * 100;
+
+            // Calculate total number of doses
+            const totalDoses = Math.floor(peptideAmountMcg / desiredDose);
+
+            // Check if dose is too small to measure accurately
+            if (volumeToDraw < 0.01) {
+                showWarning('Dose is too small to measure accurately. Consider using less water or a larger dose.');
+                return;
+            }
+
+            // Check if syringe volume is sufficient
+            if (volumeToDraw > syringeVolume) {
+                showWarning(`Syringe volume (${syringeVolume}mL) is not sufficient for specified dosage (${volumeToDraw.toFixed(3)}mL). Use a larger syringe or increase water volume.`);
+                return;
+            }
+
+            // Display results
+            document.getElementById('concentration').textContent = `${concentration.toFixed(1)} mcg/mL`;
+            document.getElementById('volumeToDraw').textContent = `${volumeToDraw.toFixed(3)} mL`;
+            document.getElementById('syringeUnits').textContent = `${syringeUnits.toFixed(1)} units`;
+            document.getElementById('totalDoses').textContent = `${totalDoses} doses`;
+
+            // Update syringe visual
+            const maxUnits = syringeVolume * 100;
+            const fillPercentage = (syringeUnits / maxUnits) * 100;
+            document.getElementById('syringeFill').style.width = `${Math.min(fillPercentage, 100)}%`;
+            document.getElementById('unitsDisplay').textContent = `Pull to: ${syringeUnits.toFixed(1)} units`;
+
+            // Show results
+            document.getElementById('resultsSection').style.display = 'block';
+
+            // Smooth scroll to results
+            document.getElementById('resultsSection').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        function showWarning(message) {
+            document.getElementById('warningText').textContent = message;
+            document.getElementById('warningMessage').classList.add('show');
+            document.getElementById('resultsSection').style.display = 'none';
+        }
+
+        // Add Enter key support for calculation
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                calculateDosage();
+            }
+        });
+
+        // Initialize syringe markings based on selected volume
+        document.getElementById('syringeVolume').addEventListener('change', function() {
+            const volume = parseFloat(this.value);
+            if (volume) {
+                const maxUnits = volume * 100;
+                const markings = document.querySelector('.syringe-markings');
+                markings.innerHTML = `
+                    <span>0</span>
+                    <span>${(maxUnits * 0.25).toFixed(0)}</span>
+                    <span>${(maxUnits * 0.5).toFixed(0)}</span>
+                    <span>${(maxUnits * 0.75).toFixed(0)}</span>
+                    <span>${maxUnits.toFixed(0)}</span>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
